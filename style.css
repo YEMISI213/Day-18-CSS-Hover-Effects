@@ -1,0 +1,126 @@
+:root {
+    --primary: #1758b7;
+    --accent: #ffd52e;
+    --text: #1a1a1a;
+    --bg: #f5f5f5;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.gallery .featured {
+    grid-column: span 1;
+    grid-row: span 1;
+    height: 250px;
+}
+
+@media (min-width: 768px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery .featured {
+        grid-column: span 2;
+        grid-row: span 1;
+        height: 250px;
+    }
+    .navbar ul {
+    flex-direction: row;
+}
+}
+
+@media (max-width: 480px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery .featured {
+        grid-column: span 1;
+    }
+}
+.navbar ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    gap: 15px;
+    padding: 10px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+padding: 8px 12px;
+}
+@media (min-width: 1024px) {
+    .gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+@media (min-width: 768px) {
+    .navbar ul {
+        flex-direction: row;
+    }
+}
+.navbar a:hover {
+    background-color: #0b2a6b;
+    color: white;
+}
+.navbar a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.navbar a:active {
+    transform: scale(0.95);
+}
+.gallery img {
+    transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+.gallery {
+    --accent: #0b2a6b;
+}
+
+.gallery img:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+button {
+    transition: transform 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
